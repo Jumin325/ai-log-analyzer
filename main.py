@@ -1,27 +1,16 @@
-def analyze_log(file_path):
+from log_parser import analyze_log
+from ai_analyzer import analyze_with_ai
 
-    error_logs = []
-    warn_logs = []
+from log_parser import analyze_log
 
-    try:
-        with open(file_path, "r", encoding="utf-8") as file:
 
-            for line in file:
+file_path = input("분석할 로그 파일 경로를 입력하세요: ")
 
-                if "ERROR" in line:
-                    error_logs.append(line.strip())
+result = analyze_log(file_path)
 
-                elif "WARN" in line:
-                    warn_logs.append(line.strip())
+if result is not None:
 
-    except FileNotFoundError:
-        print(f"\n파일을 찾을 수 없습니다: {file_path}")
-        return
-
-    except PermissionError:
-        print(f"\n파일을 읽을 수 없습니다: {file_path}")
-        print("폴더가 아닌 실제 로그 파일 경로를 입력해주세요.")
-        return
+    error_logs, warn_logs = result
 
     print("\n=== AI Log Analyzer ===\n")
 
@@ -38,7 +27,10 @@ def analyze_log(file_path):
     for log in warn_logs:
         print(log)
 
+    if error_logs or warn_logs:
 
-file_path = input("분석할 로그 파일 경로를 입력하세요: ")
+        print("\n=== AI ANALYSIS ===\n")
 
-analyze_log(file_path)
+        ai_result = analyze_with_ai(error_logs, warn_logs)
+
+        print(ai_result)
